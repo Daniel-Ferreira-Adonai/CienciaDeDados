@@ -1,0 +1,7 @@
+cenario,estrategia,n,accuracy,balanced_accuracy,f1_macro
+teste_2026_mesma_epoca,argmax_padrao,6739,0.7817,0.5984,0.6015
+teste_2026_mesma_epoca,limiar_0.45,6739,0.779,0.5979,0.5993
+ano_inteiro_2024,argmax_padrao,73202,0.7804,0.6048,0.6066
+ano_inteiro_2024,limiar_0.45,73202,0.7796,0.6091,0.609
+ano_inteiro_2025,argmax_padrao,72529,0.7844,0.6019,0.6041
+ano_inteiro_2025,limiar_0.45,72529,0.7828,0.6055,0.6054

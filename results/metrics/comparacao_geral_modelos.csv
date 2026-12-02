@@ -1,0 +1,11 @@
+grupo,modelo,accuracy,balanced_accuracy,f1_macro
+Comitê homogêneo,Random Forest,0.7627,0.5453,0.5574
+Comitê heterogêneo,Comitê Heterogêneo (pesos por F1 macro),0.7774,0.5324,0.5482
+Comitê heterogêneo,Comitê Heterogêneo (pesos iguais),0.782,0.521,0.5421
+Individual,Árvore de Decisão,0.6676,0.5517,0.501
+Comitê stacking,Comitê Stacking (sem passthrough),0.6014,0.6057,0.4929
+Comitê stacking,Comitê Stacking (com passthrough),0.5912,0.6051,0.4869
+Individual,Regressão Logística,0.5792,0.6017,0.4802
+Comitê homogêneo,Gradient Boosting,0.7997,0.4423,0.4779
+Individual,Rede Neural (MLP),0.797,0.4285,0.4588
+Individual,k-NN,0.7773,0.3869,0.3943

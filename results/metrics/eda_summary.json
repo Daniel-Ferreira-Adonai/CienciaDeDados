@@ -109,65 +109,35 @@
     "domingo": 5326
   },
   "gravidade_por_tipo_acidente": {
-    "Sem Vítimas_n": {
-      "Colisão lateral mesmo sentido": 476,
-      "Queda de ocupante de veículo": 37,
-      "Tombamento": 160,
-      "Colisão traseira": 1047,
-      "Colisão transversal": 358,
-      "Saída de leito carroçável": 1049,
-      "Colisão com objeto": 627,
-      "Colisão frontal": 128
+    "Sem Vítimas": {
+      "Colisão lateral mesmo sentido": 0.1285,
+      "Queda de ocupante de veículo": 0.0228,
+      "Tombamento": 0.0548,
+      "Colisão traseira": 0.1547,
+      "Colisão transversal": 0.0826,
+      "Saída de leito carroçável": 0.2168,
+      "Colisão com objeto": 0.2737,
+      "Colisão frontal": 0.0586
     },
-    "Com Vítimas Feridas_n": {
-      "Colisão lateral mesmo sentido": 3119,
-      "Queda de ocupante de veículo": 1538,
-      "Tombamento": 2637,
-      "Colisão traseira": 5406,
-      "Colisão transversal": 3750,
-      "Saída de leito carroçável": 3535,
-      "Colisão com objeto": 1534,
-      "Colisão frontal": 1386
+    "Com Vítimas Feridas": {
+      "Colisão lateral mesmo sentido": 0.8418,
+      "Queda de ocupante de veículo": 0.947,
+      "Tombamento": 0.9025,
+      "Colisão traseira": 0.7989,
+      "Colisão transversal": 0.8657,
+      "Saída de leito carroçável": 0.7305,
+      "Colisão com objeto": 0.6696,
+      "Colisão frontal": 0.6349
     },
-    "Com Vítimas Fatais_n": {
-      "Colisão lateral mesmo sentido": 110,
-      "Queda de ocupante de veículo": 49,
-      "Tombamento": 125,
-      "Colisão traseira": 314,
-      "Colisão transversal": 224,
-      "Saída de leito carroçável": 255,
-      "Colisão com objeto": 130,
-      "Colisão frontal": 669
-    },
-    "Sem Vítimas_pct": {
-      "Colisão lateral mesmo sentido": 12.848,
-      "Queda de ocupante de veículo": 2.278,
-      "Tombamento": 5.476,
-      "Colisão traseira": 15.472,
-      "Colisão transversal": 8.264,
-      "Saída de leito carroçável": 21.678,
-      "Colisão com objeto": 27.368,
-      "Colisão frontal": 5.863
-    },
-    "Com Vítimas Feridas_pct": {
-      "Colisão lateral mesmo sentido": 84.184,
-      "Queda de ocupante de veículo": 94.704,
-      "Tombamento": 90.246,
-      "Colisão traseira": 79.888,
-      "Colisão transversal": 86.565,
-      "Saída de leito carroçável": 73.052,
-      "Colisão com objeto": 66.958,
-      "Colisão frontal": 63.491
-    },
-    "Com Vítimas Fatais_pct": {
-      "Colisão lateral mesmo sentido": 2.969,
-      "Queda de ocupante de veículo": 3.017,
-      "Tombamento": 4.278,
-      "Colisão traseira": 4.64,
-      "Colisão transversal": 5.171,
-      "Saída de leito carroçável": 5.27,
-      "Colisão com objeto": 5.674,
-      "Colisão frontal": 30.646
+    "Com Vítimas Fatais": {
+      "Colisão lateral mesmo sentido": 0.0297,
+      "Queda de ocupante de veículo": 0.0302,
+      "Tombamento": 0.0428,
+      "Colisão traseira": 0.0464,
+      "Colisão transversal": 0.0517,
+      "Saída de leito carroçável": 0.0527,
+      "Colisão com objeto": 0.0567,
+      "Colisão frontal": 0.3065
     }
   }
 }

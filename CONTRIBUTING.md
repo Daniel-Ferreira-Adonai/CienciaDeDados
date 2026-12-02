@@ -8,7 +8,7 @@
 4. Rode o pipeline e as verificações locais antes de abrir o pull request:
 
    ```bash
-   python -m py_compile src/data_pipeline.py src/modeling.py scripts/run_eda.py
+   python -m py_compile src/data_pipeline.py src/modeling.py scripts/run_eda.py scripts/run_individual_algorithms.py scripts/run_committees.py
    python -m unittest discover -s tests
    python scripts/run_eda.py
    ```

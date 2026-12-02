@@ -1,0 +1,179 @@
+{
+  "sem_aumento": {
+    "n_train": 26955,
+    "n_test": 6739,
+    "accuracy": 0.7950734530345749,
+    "balanced_accuracy": 0.6112142406546961,
+    "precision_macro": 0.6254005905827421,
+    "recall_macro": 0.6112142406546961,
+    "f1_macro": 0.6177830349032439,
+    "confusion_matrix": {
+      "Sem Vítimas": {
+        "Sem Vítimas": 613,
+        "Com Vítimas Feridas": 413,
+        "Com Vítimas Fatais": 13
+      },
+      "Com Vítimas Feridas": {
+        "Sem Vítimas": 402,
+        "Com Vítimas Feridas": 4564,
+        "Com Vítimas Fatais": 241
+      },
+      "Com Vítimas Fatais": {
+        "Sem Vítimas": 16,
+        "Com Vítimas Feridas": 296,
+        "Com Vítimas Fatais": 181
+      }
+    },
+    "classification_report": {
+      "Sem Vítimas": {
+        "precision": 0.5945683802133851,
+        "recall": 0.5899903753609239,
+        "f1-score": 0.5922705314009662,
+        "support": 1039.0
+      },
+      "Com Vítimas Feridas": {
+        "precision": 0.8655414375118529,
+        "recall": 0.8765123871711158,
+        "f1-score": 0.8709923664122138,
+        "support": 5207.0
+      },
+      "Com Vítimas Fatais": {
+        "precision": 0.4160919540229885,
+        "recall": 0.3671399594320487,
+        "f1-score": 0.3900862068965517,
+        "support": 493.0
+      },
+      "accuracy": 0.7950734530345749,
+      "macro avg": {
+        "precision": 0.6254005905827421,
+        "recall": 0.6112142406546961,
+        "f1-score": 0.6177830349032439,
+        "support": 6739.0
+      },
+      "weighted avg": {
+        "precision": 0.7908835354650926,
+        "recall": 0.7950734530345749,
+        "f1-score": 0.7928385270862147,
+        "support": 6739.0
+      }
+    }
+  },
+  "+ fatais reais de 2025": {
+    "n_train": 32165,
+    "n_test": 6739,
+    "accuracy": 0.6075085324232082,
+    "balanced_accuracy": 0.6738140271029079,
+    "precision_macro": 0.5447599749050838,
+    "recall_macro": 0.6738140271029079,
+    "f1_macro": 0.5309064576718519,
+    "confusion_matrix": {
+      "Sem Vítimas": {
+        "Sem Vítimas": 657,
+        "Com Vítimas Feridas": 234,
+        "Com Vítimas Fatais": 148
+      },
+      "Com Vítimas Feridas": {
+        "Sem Vítimas": 529,
+        "Com Vítimas Feridas": 3040,
+        "Com Vítimas Fatais": 1638
+      },
+      "Com Vítimas Fatais": {
+        "Sem Vítimas": 19,
+        "Com Vítimas Feridas": 77,
+        "Com Vítimas Fatais": 397
+      }
+    },
+    "classification_report": {
+      "Sem Vítimas": {
+        "precision": 0.5452282157676348,
+        "recall": 0.6323387872954764,
+        "f1-score": 0.5855614973262032,
+        "support": 1039.0
+      },
+      "Com Vítimas Feridas": {
+        "precision": 0.907191883019994,
+        "recall": 0.5838294603418475,
+        "f1-score": 0.7104463659733583,
+        "support": 5207.0
+      },
+      "Com Vítimas Fatais": {
+        "precision": 0.18185982592762254,
+        "recall": 0.8052738336713996,
+        "f1-score": 0.296711509715994,
+        "support": 493.0
+      },
+      "accuracy": 0.6075085324232082,
+      "macro avg": {
+        "precision": 0.5447599749050838,
+        "recall": 0.6738140271029079,
+        "f1-score": 0.5309064576718519,
+        "support": 6739.0
+      },
+      "weighted avg": {
+        "precision": 0.7983227697358657,
+        "recall": 0.6075085324232081,
+        "f1-score": 0.6609246769009032,
+        "support": 6739.0
+      }
+    }
+  },
+  "+ fatais reais de 2024 e 2025": {
+    "n_train": 37390,
+    "n_test": 6739,
+    "accuracy": 0.4493248256417866,
+    "balanced_accuracy": 0.6233170399554512,
+    "precision_macro": 0.5399368774365697,
+    "recall_macro": 0.6233170399554512,
+    "f1_macro": 0.4439971594967384,
+    "confusion_matrix": {
+      "Sem Vítimas": {
+        "Sem Vítimas": 595,
+        "Com Vítimas Feridas": 124,
+        "Com Vítimas Fatais": 320
+      },
+      "Com Vítimas Feridas": {
+        "Sem Vítimas": 448,
+        "Com Vítimas Feridas": 1981,
+        "Com Vítimas Fatais": 2778
+      },
+      "Com Vítimas Fatais": {
+        "Sem Vítimas": 10,
+        "Com Vítimas Feridas": 31,
+        "Com Vítimas Fatais": 452
+      }
+    },
+    "classification_report": {
+      "Sem Vítimas": {
+        "precision": 0.5650522317188984,
+        "recall": 0.5726660250240616,
+        "f1-score": 0.5688336520076482,
+        "support": 1039.0
+      },
+      "Com Vítimas Feridas": {
+        "precision": 0.927434456928839,
+        "recall": 0.38044939504513153,
+        "f1-score": 0.5395614871306006,
+        "support": 5207.0
+      },
+      "Com Vítimas Fatais": {
+        "precision": 0.12732394366197183,
+        "recall": 0.9168356997971603,
+        "f1-score": 0.22359633935196635,
+        "support": 493.0
+      },
+      "accuracy": 0.4493248256417866,
+      "macro avg": {
+        "precision": 0.5399368774365697,
+        "recall": 0.6233170399554512,
+        "f1-score": 0.4439971594967384,
+        "support": 6739.0
+      },
+      "weighted avg": {
+        "precision": 0.8130302997788622,
+        "recall": 0.4493248256417866,
+        "f1-score": 0.5209597600868828,
+        "support": 6739.0
+      }
+    }
+  }
+}

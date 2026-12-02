@@ -1,0 +1,4 @@
+,cv_f1_macro_mean,cv_f1_macro_std,accuracy,balanced_accuracy,f1_macro
+"class_weight=""balanced""",0.4758,0.0027,0.5792,0.6017,0.4802
+SMOTE,0.4763,0.0012,0.5775,0.6016,0.48
+SMOTEENN,0.3645,0.0026,0.4001,0.5925,0.3738

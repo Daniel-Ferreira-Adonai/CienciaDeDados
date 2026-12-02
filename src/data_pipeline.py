@@ -16,7 +16,13 @@ import pandas as pd
 
 # Colunas usadas em etapas diferentes do projeto. A distinção entre as
 # features brutas e as features de modelagem ajuda a evitar leakage acidental.
+# O alvo é a classificação publicada pela PRF em 3 categorias; ver LABELS e
+# _derive_target para o tratamento de rótulos ausentes.
 TARGET_COLUMN = "classificacao_acidente"
+# Ordem por gravidade crescente (não alfabética), reusada em src/modeling.py
+# e nos scripts para manter classes, matrizes de confusão e colunas de
+# probabilidade sempre na mesma ordem.
+TARGET_CLASS_ORDER = ["Sem Vítimas", "Com Vítimas Feridas", "Com Vítimas Fatais"]
 RAW_FEATURE_COLUMNS = [
     "dia_semana", "horario", "causa_acidente", "tipo_acidente", "fase_dia",
     "condicao_metereologica", "tipo_pista", "tracado_via", "uso_solo", "br",
@@ -68,24 +74,6 @@ CATEGORICAL_COLUMNS = [*CATEGORICAL_LOW_CARDINALITY_COLUMNS, *CATEGORICAL_HIGH_C
 NUMERIC_COLUMNS = ["hora", "km", "veiculos", "pessoas"]
 
 
-def _normalise_label(value: Any) -> str | None:
-    if pd.isna(value):
-        return None
-    text = str(value).strip().casefold()
-    return "".join(
-        char
-        for char in unicodedata.normalize("NFKD", text)
-        if not unicodedata.combining(char)
-    )
-
-
-LABELS = {
-    "sem vitimas": "Sem Vítimas",
-    "com vitimas feridas": "Com Vítimas Feridas",
-    "com vitimas fatais": "Com Vítimas Fatais",
-}
-
-
 def read_raw_data(path: str | Path) -> pd.DataFrame:
     """Lê a base PRF e confirma a presença do esquema mínimo esperado."""
 
@@ -126,6 +114,24 @@ def _numeric(data: pd.DataFrame, column: str) -> pd.Series:
     # valor decimal antes da conversão para número.
     values = data[column].astype("string").str.strip().str.replace(",", ".", regex=False)
     return pd.to_numeric(values, errors="coerce")
+
+
+def _normalise_label(value: Any) -> str | None:
+    if pd.isna(value):
+        return None
+    text = str(value).strip().casefold()
+    return "".join(
+        char
+        for char in unicodedata.normalize("NFKD", text)
+        if not unicodedata.combining(char)
+    )
+
+
+LABELS = {
+    "sem vitimas": "Sem Vítimas",
+    "com vitimas feridas": "Com Vítimas Feridas",
+    "com vitimas fatais": "Com Vítimas Fatais",
+}
 
 
 def _derive_target(data: pd.DataFrame) -> pd.Series:
@@ -174,6 +180,88 @@ def prepare_modeling_data(data: pd.DataFrame) -> pd.DataFrame:
     # colunas de desfecho (mortos, feridos, ilesos etc.).
     modeling = prepared[[*MODEL_FEATURE_COLUMNS, TARGET_COLUMN]].copy()
     return modeling.dropna(subset=[TARGET_COLUMN])
+
+
+def load_additional_class_examples(
+    paths: list[str | Path], target_class: str,
+) -> pd.DataFrame:
+    """Carrega acidentes de outros anos/arquivos e filtra só uma classe.
+
+    Usado para testar balanceamento com exemplos reais de anos anteriores
+    (em vez de exemplos sintéticos, como o SMOTE) - a classe rara de
+    interesse (ex.: "Com Vítimas Fatais") é a mesma em todos os anos, pois a
+    PRF mantém o mesmo esquema (Seção 3.1 do relatório). O chamador deve
+    garantir que essas linhas só entrem no conjunto de treino, nunca no
+    teste, para não inflar artificialmente a avaliação.
+    """
+
+    frames = []
+    for path in paths:
+        raw = read_raw_data(path)
+        modeling = prepare_modeling_data(raw)
+        frames.append(modeling[modeling[TARGET_COLUMN] == target_class])
+    return pd.concat(frames, ignore_index=True)
+
+
+# Colunas de atributos de veículo/pessoa testadas na Seção 3.2 (achado do
+# Scholz e Pinheiro, 2023, Seção 2.7: atributos de veículo foram os que mais
+# melhoraram a capacidade preditiva, entre os três cenários testados por
+# eles). Só existem no arquivo "Agrupados por Pessoa" da PRF, não no
+# "Por Ocorrência" (datatranAAAA.csv) usado no restante do projeto.
+VEHICLE_PERSON_FEATURE_COLUMNS = [
+    "idade_media", "ano_fabricacao_medio", "moto_envolvida", "pedestre_envolvido",
+]
+# Tipos de veículo de duas rodas motorizadas (Seção 2.7: Scholz e Pinheiro e
+# Yap et al. encontraram a presença de motocicleta como o atributo de
+# veículo mais decisivo para a gravidade).
+_MOTORCYCLE_VEHICLE_TYPES = {"Motocicleta", "Motoneta", "Ciclomotor"}
+
+
+def load_vehicle_person_features(path: str | Path) -> pd.DataFrame:
+    """Agrega o arquivo "Agrupados por Pessoa" da PRF por acidente (Seção
+    3.2), extraindo atributos de veículo e pessoa indisponíveis no arquivo
+    "Por Ocorrência" usado no restante do projeto: idade média dos
+    envolvidos, ano médio de fabricação dos veículos, e se havia moto ou
+    pedestre envolvido - os atributos que Scholz e Pinheiro (2023, Seção
+    2.7) encontraram mais relevantes para a gravidade.
+
+    Este arquivo tem uma linha por pessoa envolvida (podendo repetir o `id`
+    do acidente várias vezes), esquema diferente do "Por Ocorrência" e por
+    isso não passa por read_raw_data/prepare_modeling_data.
+    """
+
+    people = pd.read_csv(
+        path, sep=";", encoding="cp1252",
+        na_values=["NA", "N/A", "NULL", ""], keep_default_na=True, low_memory=False,
+    )
+
+    # idade e ano de fabricação têm erros de digitação óbvios na base bruta
+    # (ex.: idade = 2025); valores fora de uma faixa plausível são tratados
+    # como ausentes, igual à imputação pela mediana do restante do pipeline.
+    idade = pd.to_numeric(people["idade"], errors="coerce")
+    idade = idade.where(idade.between(0, 110))
+    ano_fabricacao = pd.to_numeric(people["ano_fabricacao_veiculo"], errors="coerce")
+    ano_fabricacao = ano_fabricacao.where(ano_fabricacao.between(1950, 2026))
+
+    tipo_veiculo = people["tipo_veiculo"].astype("string").str.strip()
+    tipo_envolvido = people["tipo_envolvido"].astype("string").str.strip()
+
+    per_person = pd.DataFrame(
+        {
+            "id": people["id"],
+            "idade": idade,
+            "ano_fabricacao_veiculo": ano_fabricacao,
+            "moto": tipo_veiculo.isin(_MOTORCYCLE_VEHICLE_TYPES).fillna(False).astype("int64"),
+            "pedestre": tipo_envolvido.eq("Pedestre").fillna(False).astype("int64"),
+        }
+    )
+    aggregated = per_person.groupby("id", as_index=False).agg(
+        idade_media=("idade", "mean"),
+        ano_fabricacao_medio=("ano_fabricacao_veiculo", "mean"),
+        moto_envolvida=("moto", "max"),
+        pedestre_envolvido=("pedestre", "max"),
+    )
+    return aggregated
 
 
 def profile_dataset(data: pd.DataFrame) -> dict[str, Any]:
